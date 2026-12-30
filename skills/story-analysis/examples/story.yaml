@@ -1,0 +1,73 @@
+meta:
+  company: 澄光科技
+  code: DEMO
+  as_of: '2026-06-30'
+  base_year: 2025
+  forecast_year: 2026
+  currency_unit: 人民币亿元
+  fictional: true
+evidence:
+  E1: 虚构年报摘要。2025年设备含随售配件销售8，维保2，归母净利润1；设备按客户验收确认。
+  E2: 虚构年中经营说明。期初设备在手订单金额10，未披露分批验收进度。
+  A1: 教学假设。新签订单8、年内确认25%，维保2.2。三个情景及其权重仅为教学设定。
+planes:
+  valuation: 设备项目在验收后确认，维保依托已装机客户；分别追踪项目兑现与存量服务。
+  narrative: 年内验收速度决定收入增长能否兑现。
+  plot: 客户提供窗口，调试团队交付，签署验收单构成转折。
+  regime_hypothesis: 若订单与现金流持续背离，市场可能从看订单改为看验收和回款；尚缺市场预期证据。
+narrative_spectrum:
+  mainstream:
+    story: 客户按既有次序验收，部分订单延至下年。
+    probability: 0.50
+    three_p: plausible
+    confidence: 中低；缺少逐批进度
+    evidence: [E1, E2, A1]
+    opening_order_acceptance_rate: 0.70
+    revenue: 11.2
+    characteristic_break: 三季度末已验收金额加年内剩余可验收上限不足7。
+  bull_plausible:
+    story: 多个客户开放验收窗口，调试团队如期完成并行交付。
+    probability: 0.25
+    three_p: possible
+    confidence: 低；客户排期及调试能力待核
+    evidence: [E2, A1]
+    opening_order_acceptance_rate: 0.80
+    revenue: 12.2
+    characteristic_break: 三季度末已验收金额加年内剩余可验收上限不足8。
+  bear_plausible:
+    story: 客户厂线准备迟缓，设备到场后仍需等待验收。
+    probability: 0.25
+    three_p: plausible
+    confidence: 中低；尚未见延期批次对账
+    evidence: [E2, A1]
+    opening_order_acceptance_rate: 0.50
+    revenue: 9.2
+    characteristic_break: 三季度末期初订单累计验收金额已经超过5。
+weight_basis: 教学赋权，三个企业经营情景构成本练习的全部分支，未作实证校准。
+value_drivers:
+  revenue_tree:
+    - segment: 精密检测设备及随售配件
+      driver: 期初订单金额 × 年内验收率 + 本年新签订单金额 × 新单当年确认率
+      opening_orders: 10
+      new_orders: 8
+      new_order_acceptance_rate: 0.25
+      constraint: 客户窗口与调试团队共同约束验收；随售配件计入本项。
+    - segment: 维保
+      driver: 有效维保合同数 × 年内履约收入单价
+      revenue: 2.2
+      constraint: 续签率及净增合同未披露，总额取教学假设。
+  pivotal_drivers: [期初设备订单验收转化率, 新单当年确认率]
+  profit_drivers:
+    gross_margin: null
+    operating_leverage: 需补工程师成本及返工工时；暂不据收入增长外推净利润。
+  cash_flow: 验收确认收入后，合同账期和收款进度决定现金流入时间。
+recommended_valuation:
+  key_sensitivity_variables: [期初设备订单验收转化率, 新单当年确认率]
+  caveat: 给出估值前应补分部利润、投入资本、现金流及同期市场预期。
+feasibility:
+  passed: 已验收设备金额不超过可用订单，两种订单分开计算；每个情景均在金额上限内。
+  pending: 实际客户排期、调试人手、取消及回款。
+next_check:
+  when: '2026-09-30'
+  source: 逐批订单对账表、客户验收单和剩余可排期清单
+  measure: 按同一设备订单金额口径分开期初与新签，核对验收、取消及剩余金额。

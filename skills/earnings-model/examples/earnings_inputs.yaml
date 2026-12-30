@@ -1,0 +1,124 @@
+# 本文件全部为虚构教学数据。金额为亿元，股本为亿股，每股金额为元。
+meta:
+  company: DEMO
+  ticker: 澄光科技（虚构）
+  market: 示范
+  currency: CNY
+  unit: 亿元
+  analysis_date: 2026-06-30
+  base: {year: 2025, revenue: 10, gross_margin: 0.38, operating_profit: 1.25, net_parent: 1, effective_tax: 0.20}
+  horizon: {explicit: [2026, 2027, 2028, 2029], extended: [], anchor_year: 2027, debate_year: 2028, priced_year: 2026}
+  shares: {base: 2}
+  history:
+    source: 虚构财务摘要
+    revenue: {2024: 9.2, 2025: 10}
+    gross_margin: {2024: 0.37, 2025: 0.38}
+    operating_margin: {2024: 0.12, 2025: 0.125}
+    net_parent: {2024: 0.88, 2025: 1}
+  wacc_hint: 0.10
+  balance_sheet_base: {cash: 3, debt: 1, receivables: 2, inventory: 1, payables: 1, ppe: 3, other_assets: 1, other_liab: 1, equity_parent: 7, minority_equity: 0}
+  consensus:
+    source: 教学用模拟对照组，无真实机构
+    as_of: 2026-06-30
+    years:
+      2026: {revenue: {mean: 11.0}, net_parent: {mean: 1.25, high: 1.70, low: 0.65, n: 5}, eps: {mean: 0.625}}
+narratives:
+  - key: mainstream
+    label: "主流 · 正常验收"
+    probability: 0.5
+    coordinate: {lifecycle: 成长期, business_model: 设备制造与服务}
+    archetype: {primary: H_backlog, overlays: []}
+    revenue:
+      segments:
+        - name: 检测设备
+          model: H_backlog
+          backlog_base: 10
+          new_orders: [8, 10, 12, 13]
+          conversion_rate: 0.7
+          inyear_rate: 0.25
+          gross_margin: [0.36, 0.365, 0.37, 0.37]
+        - name: 维保
+          model: simple
+          revenue: [2.2, 2.45, 2.7, 3]
+          gross_margin: 0.48
+    costs:
+      cogs: {mode: gross_margin}
+      da: {mode: ratio, values: 0.03}
+      rd: {mode: absolute, values: [1.0, 1.08, 1.16, 1.22]}
+      selling: 0.08
+      admin: {mode: absolute, values: 0.65}
+      tax_surcharge: 0.005
+      finance: {cash_yield: 0.01, debt_rate: 0.03}
+      effective_tax: 0.20
+    capex_and_wc: {capex: {mode: ratio, values: 0.05}, receivable_days: 75, inventory_days: 60, payable_days: 58, dividend_payout: 0.25, debt: 1}
+    terminal_state: {reached_year: 2032, revenue: 20, operating_margin: 0.15, effective_tax: 0.20, roic: 0.15, growth_after: 0.025}
+    visibility: {2026: 中, 2027: 中低, 2028: 低, 2029: 低}
+    evidence_cards:
+      - {id: EC1, driver: 检测设备.conversion_rate, value: "70%", source_type: 模拟, source: 虚构案例的情景假设, date: '2026-06-30', confidence: 低, accessibility: 可达, gap: 需核对期初在手逐单验收进度}
+      - {id: EC2, driver: 检测设备.gross_margin, value: "36%", source_type: 模拟, source: 虚构案例的产品组合假设, date: '2026-06-30', confidence: 低, accessibility: 可达, gap: 需核对订单毛利及返工成本}
+  - key: bull_plausible
+    label: "乐观 · 客户加快验收"
+    probability: 0.25
+    coordinate: {lifecycle: 成长期, business_model: 设备制造与服务}
+    archetype: {primary: H_backlog, overlays: []}
+    revenue:
+      segments:
+        - name: 检测设备
+          model: H_backlog
+          backlog_base: 10
+          new_orders: [8, 12, 14, 16]
+          conversion_rate: 0.8
+          inyear_rate: 0.25
+          gross_margin: [0.37, 0.38, 0.39, 0.39]
+        - name: 维保
+          model: simple
+          revenue: [2.2, 2.55, 2.95, 3.4]
+          gross_margin: 0.48
+    costs:
+      cogs: {mode: gross_margin}
+      da: {mode: ratio, values: 0.03}
+      rd: {mode: absolute, values: [1.0, 1.08, 1.16, 1.22]}
+      selling: 0.08
+      admin: {mode: absolute, values: 0.65}
+      tax_surcharge: 0.005
+      finance: {cash_yield: 0.01, debt_rate: 0.03}
+      effective_tax: 0.20
+    capex_and_wc: {capex: {mode: ratio, values: 0.05}, receivable_days: 65, inventory_days: 60, payable_days: 58, dividend_payout: 0.25, debt: 1}
+    terminal_state: {reached_year: 2032, revenue: 25, operating_margin: 0.17, effective_tax: 0.20, roic: 0.15, growth_after: 0.025}
+    visibility: {2026: 中, 2027: 中低, 2028: 低, 2029: 低}
+    evidence_cards:
+      - {id: EC1, driver: 检测设备.conversion_rate, value: "80%", source_type: 模拟, source: 虚构案例的情景假设, date: '2026-06-30', confidence: 低, accessibility: 可达, gap: 需核对期初在手逐单验收进度}
+      - {id: EC2, driver: 检测设备.gross_margin, value: "37%", source_type: 模拟, source: 虚构案例的产品组合假设, date: '2026-06-30', confidence: 低, accessibility: 可达, gap: 需核对订单毛利及返工成本}
+  - key: bear_plausible
+    label: "悲观 · 验收延期"
+    probability: 0.25
+    coordinate: {lifecycle: 成长期, business_model: 设备制造与服务}
+    archetype: {primary: H_backlog, overlays: []}
+    revenue:
+      segments:
+        - name: 检测设备
+          model: H_backlog
+          backlog_base: 10
+          new_orders: [8, 7, 8, 9]
+          conversion_rate: 0.5
+          inyear_rate: 0.25
+          gross_margin: [0.34, 0.34, 0.345, 0.35]
+        - name: 维保
+          model: simple
+          revenue: [2.2, 2.3, 2.4, 2.5]
+          gross_margin: 0.48
+    costs:
+      cogs: {mode: gross_margin}
+      da: {mode: ratio, values: 0.03}
+      rd: {mode: absolute, values: [1.0, 1.08, 1.16, 1.22]}
+      selling: 0.08
+      admin: {mode: absolute, values: 0.65}
+      tax_surcharge: 0.005
+      finance: {cash_yield: 0.01, debt_rate: 0.03}
+      effective_tax: 0.20
+    capex_and_wc: {capex: {mode: ratio, values: 0.05}, receivable_days: 100, inventory_days: 60, payable_days: 58, dividend_payout: 0.25, debt: 1}
+    terminal_state: {reached_year: 2032, revenue: 14, operating_margin: 0.12, effective_tax: 0.20, roic: 0.15, growth_after: 0.025}
+    visibility: {2026: 中, 2027: 中低, 2028: 低, 2029: 低}
+    evidence_cards:
+      - {id: EC1, driver: 检测设备.conversion_rate, value: "50%", source_type: 模拟, source: 虚构案例的情景假设, date: '2026-06-30', confidence: 低, accessibility: 可达, gap: 需核对期初在手逐单验收进度}
+      - {id: EC2, driver: 检测设备.gross_margin, value: "34%", source_type: 模拟, source: 虚构案例的产品组合假设, date: '2026-06-30', confidence: 低, accessibility: 可达, gap: 需核对订单毛利及返工成本}
