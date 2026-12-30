@@ -1,63 +1,46 @@
-# 投研 Skills · 从问题拆解到估值
+# 中文投研 Skills｜从公司初筛到盈利预测和估值
 
-九个中文 Agent Skills。四个用于完成研究任务，五个用于拆解问题、分析叙事和构建模型。每个目录都包含 `SKILL.md`、方法说明和虚构示例。练习不需要行情终端、付费账号或 API 密钥。
+这里有九个可以单独使用的 AI 投研技能。想快速看懂一家公司，先用**个股快研**。要做行业研究、项目尽调或财务测算，按下面的表格选一个，点中文名称就能看示例。
 
-[下载全部九个技能](https://github.com/lenon1007/research-skills-public/archive/refs/heads/main.zip) · [单项下载](https://github.com/lenon1007/research-skills-public/releases/latest) · [从示例开始](skills/first-principle/examples/walkthrough.md)
+[下载全部九项](https://github.com/lenon1007/research-skills-public/archive/refs/heads/main.zip) · [按项下载](https://github.com/lenon1007/research-skills-public/releases/latest) · [看一份完整示例](skills/first-principle/examples/walkthrough.md)
+
+**怎么用**　下载并解压，把所选技能的完整文件夹导入支持技能的 AI 助手，或让能读取本地文件的助手打开该目录。附上研究对象、截止日和已有资料，再复制表中的提问。第一次可以直接试：
+
+> 读 stock-quick-research 文件夹里的 SKILL.md，只用 examples 中的虚构材料做一份快研。请告诉我最值得核实的问题，先不要联网。
 
 ## 做一份研究
 
-**[先看数据与资讯接入指南](SOURCES.md)** · 有自己的材料就能开始。推荐用 [Wind Alice Market](https://market.windalice.com/) 补充数据，也支持其他已授权工具和手工导出。四项均附带自有取数清单、证据目录、虚构案例和可单独运行的离线工具。
+| 技能与示例 | 准备什么 | 会得到什么 | 可复制的提问 |
+|---|---|---|---|
+| [个股快研](skills/stock-quick-research/examples/walkthrough.md) | 公司名称或代码、最新财报、行情，可附近期公告 | 五节简报，指出经营变化与市场预期的差异，给出跟踪、暂缓或升级深研的理由 | 用 stock-quick-research 看这家公司，收入增长但利润下降，值得继续深挖吗？ |
+| [个股深研与更新](skills/stock-research/examples/walkthrough.md) | 公司财报、行业和同行资料、可用研报与行情；做更新时附上次报告 | 标准报告、深度覆盖或增量更新，含财务核对、估值、反方观点与调研问题 | 用 stock-research 深入研究这家公司。现价需要多高的增长？找出最强的反证。 |
+| [行业研究](skills/industry-research/examples/walkthrough.md) | 行业范围、地区、时间段，供需、价格、成本及主要企业材料 | 行业全景或景气更新，算清单位产品赚多少钱，列出景气转折的跟踪指标 | 用 industry-research 分析这个行业，需求回升，为何交付和盈利还没跟上？ |
+| [一级项目研究](skills/pe-research/examples/walkthrough.md) | 在获准环境中提供项目介绍、财务、股权结构及本轮融资条款 | 尽调重点、投资备忘录，以及考虑后续稀释和退出时间的股东回报测算 | 用 pe-research 检查这轮融资，如果退出推迟两年，股东回报会怎样？项目材料仅限当前获准环境。 |
 
-| 任务 | 适用场景 | 试一个例子 |
-|---|---|---|
-| [行业研究](skills/industry-research/) | 全景覆盖、景气更新、框架重估、主题研究 | [需求上升为何没有带来更多交付？](skills/industry-research/examples/walkthrough.md) |
-| [个股快研](skills/stock-quick-research/) | 五节简报、预期对照、是否升级深研 | [收入增长但利润下降，先查什么？](skills/stock-quick-research/examples/walkthrough.md) |
-| [个股深研](skills/stock-research/) | 标准研究、深度覆盖、跟踪更新 | [市场价格要求多高的订单验收率？](skills/stock-research/examples/walkthrough.md) |
-| [一级项目研究](skills/pe-research/) | 项目尽调、融资条款、稀释及退出测算 | [项目盈利后，股东多久收回多少钱？](skills/pe-research/examples/walkthrough.md) |
+## 解决一个分析问题
 
-首次使用可以对助手说：“请读 stock-quick-research 的 SKILL.md，只用自带示例生成第一份快研。然后告诉我换成自己的公司还要提供哪些数据。先不要联网。”
+| 技能与示例 | 准备什么 | 会得到什么 | 可复制的提问 |
+|---|---|---|---|
+| [第一性原理拆解](skills/first-principle/examples/walkthrough.md) | 一个具体问题、已知事实和边界条件 | 把问题拆成驱动树，找出决定结果的变量、临界值和最值得补的一份证据 | 用 first-principle 拆解，订单增长要在什么条件下才能变成收入增长？ |
+| [产业链卡点](skills/chain-bottleneck/examples/haijia.md) | 产品链条、各环节产能、交付周期、替代供应商等线索 | 判断哪个环节限制最终交付、瓶颈能否被绕开、利润可能留在哪里 | 用 chain-bottleneck 检查这条产业链，产品缺货时，谁最有议价权？ |
+| [叙事分析](skills/story-analysis/examples/dialogue.md) | 业务材料、市场上的增长故事，以及支持或反驳它的证据 | 主流、乐观、悲观情景及各自可检验的信号，可交给盈利模型 | 用 story-analysis 比较这家公司增长的三种解释，下一季看什么能区分它们？ |
+| [盈利预测](skills/earnings-model/examples/walkthrough.md) | 历史财务、分部业务量价、成本费用、资本开支及经营假设 | 各情景的收入、利润、现金流和每股收益，可生成可编辑的 Excel 模型 | 用 earnings-model 测算，如果一批设备延期验收，今年的利润和现金流各变多少？ |
+| [估值分析](skills/valuation-analysis/examples/walkthrough.md) | 盈利预测或独立经营假设、现价、股本，以及可比倍数或折现参数 | 各情景的估值表、敏感性分析，以及现价要求公司兑现的经营结果 | 用 valuation-analysis 反推，在这组可比倍数下，现价要求公司赚多少钱？ |
 
-## 选用分析方法与模型
+## 资料从哪里来
 
-| 你想解决什么问题 | 技能 | 可以看到的结果 |
-|---|---|---|
-| 一笔订单怎样变成收入？ | [第一性原理拆解](skills/first-principle/) | [收入临界值、逻辑图和补证清单](skills/first-principle/examples/walkthrough.md) |
-| 设备紧缺，利润就一定留在设备厂吗？ | [产业链卡点](skills/chain-bottleneck/) | [瓶颈归属、证据等级和评分](skills/chain-bottleneck/examples/haijia.md) |
-| 增长故事里，哪一条假设最容易被推翻？ | [叙事分析](skills/story-analysis/) | [三个可区分的经营情景](skills/story-analysis/examples/dialogue.md) |
-| 验收延迟会少赚多少钱？ | [盈利预测](skills/earnings-model/) | [简化三表、每股收益和预期差](skills/earnings-model/examples/walkthrough.md) |
-| 估值变化有多少来自盈利，有多少来自倍数？ | [估值分析](skills/valuation-analysis/) | [目标年定价和固定倍数对照](skills/valuation-analysis/examples/walkthrough.md) |
+已有财报、调研纪要或导出表可以直接用。要补行情、财务和盈利预期，推荐 [Wind Alice Market](https://market.windalice.com/)。**公开网页搜索首选 [Tavily](https://docs.tavily.com/documentation/api-reference/endpoint/search)**，用于定位原文和发现线索。核对关键数字时回到原始公告、财报或授权数据表。已有其他渠道也可以用。
 
-## 安装与体验
+[数据与资讯接入指南](SOURCES.md) · [运行绘图、模型与校验脚本](RUN.md)
 
-下载并解压，选择 `skills/` 下想用的完整目录。支持导入技能的客户端可按其说明导入单项压缩包或文件夹。也可以让能读本地文件的助手打开解压目录，直接发下面这段话。只试这个问题，无需安装 Python。
+**一级项目材料不外发。** 商业计划书、股东名册、融资条款及未公开财务数据仅在获准环境处理，不提交给公开网页搜索、外部服务或公共仓库。
 
-> 读 first-principle 目录里的 SKILL.md，用快速模式分析下面的虚构案例。澄光科技去年收入 10 亿元。今年期初有 10 亿元设备订单，预计新签 8 亿元，新单当年验收 25%，维保收入 2.2 亿元。设备验收才确认收入。期初订单至少要验收多少才能实现收入增长？只能向公司要一份补充材料，你选什么？
+## 看一个问题怎样接到模型
 
-期初订单验收率恰为 **58%** 时，全年收入与去年持平。要实现增长，验收率需高于 58%。请留意助手能否区分签单、发货、验收和收款，并说清什么证据会改变答案。
+虚构公司澄光科技去年收入 10 亿元。今年期初设备订单 10 亿元，预计新签 8 亿元，新单当年验收 25%，维保收入 2.2 亿元。设备验收后确认收入。要追平去年，期初订单须贡献 10 − 8 × 25% − 2.2 = 5.8 亿元，所以验收率为 **58% 时持平，高于 58% 才增长**。
 
-![澄光科技模拟案例的收入驱动图](skills/first-principle/examples/logic-tree.png)
+![虚构案例的收入驱动图，区分期初订单验收、新单当年验收和维保收入](skills/first-principle/examples/logic-tree.png)
 
-## 把研究接到模型
+沿着这个问题，可以先检查不同验收情景的证据，再补成本费用预测每股收益，最后算不同倍数对应的价格。已有盈利预测时可直接从估值开始。[叙事情景](skills/story-analysis/examples/story.yaml) · [盈利模型输入](skills/earnings-model/examples/earnings_inputs.yaml) · [估值模型输入](skills/valuation-analysis/examples/valuation_inputs.yaml) · [独立估值练习](skills/valuation-analysis/examples/forecast_inputs.yaml)
 
-1. 用 [story-analysis](skills/story-analysis/examples/story.yaml) 比较客户按期验收、加速验收和验收延期三种情况。
-2. 把订单驱动映射到 [earnings-model 输入](skills/earnings-model/examples/earnings_inputs.yaml)，补上成本、费用、资本开支和营运资本。故事文件提供判断，不能直接代替财务输入。
-3. 将盈利模型生成的 `earnings.yaml` 交给 [valuation-analysis](skills/valuation-analysis/examples/valuation_inputs.yaml)，统一对比 2028 年 EPS 和倍数。另有[独立估值练习](skills/valuation-analysis/examples/forecast_inputs.yaml)，无需先跑盈利预测。
-
-[产业链卡点案例](skills/chain-bottleneck/examples/haijia.md) 用另一家虚构企业演示如何从“产品紧缺”追问到“谁控制最终交付”。
-
-## 运行计算和绘图
-
-只读材料和跟随研究步骤无需 Python。运行脚本需 Python 3.10 或更新版本。第二批的四个研究工具只用标准库，可在仓库根目录运行 `python3 -B tests/check_research.py`。以下命令单独验证第一批的五个方法和模型技能。若本机使用 `python` 启动 Python 3，将命令中的 `python3` 换成 `python`。
-
-```sh
-python3 -m pip install -r requirements.txt
-python3 -B tests/check_examples.py
-```
-
-测试会在临时目录复算五个示例，结束后自动清理。若需要保留输出，请阅读[逐步运行说明](RUN.md)。绘图需中文字体。工作簿公式复算另需 LibreOffice，可执行 `python3 -B tests/check_examples.py --excel`。默认测试不调用办公软件。
-
-## 材料与适用范围
-
-所有示例公司、证据、数字和概率均为教学设定。实际研究请使用有权使用的资料，保留来源、日期、计量单位和关键假设。内置脚本只在本地计算。接入外部工具后，助手会按获准范围调用相应来源。使用在线助手前请确认材料可以在该环境处理，不要把项目材料或密钥提交到公共仓库。输出供研究讨论，使用前请自行复核。
-
-产业链卡点改编自 [muxuuu/serenity-skill](https://github.com/muxuuu/serenity-skill)，保留[上游 MIT 许可证](skills/chain-bottleneck/LICENSE)。[第一性原理参考书目](skills/first-principle/references/sources.md)与[叙事分析方法来源](skills/story-analysis/SKILL.md)见各自目录。上游许可证适用于对应目录。
+示例公司、数字和概率均为教学设定。产业链卡点改编自 [muxuuu/serenity-skill](https://github.com/muxuuu/serenity-skill)，对应目录保留[上游 MIT 许可证](skills/chain-bottleneck/LICENSE)。其他方法归属见[第一性原理参考书目](skills/first-principle/references/sources.md)和[叙事分析说明](skills/story-analysis/SKILL.md)。
