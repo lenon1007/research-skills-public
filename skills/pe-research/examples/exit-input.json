@@ -1,0 +1,8 @@
+{
+  "pre_money": 8, "round_new_cash": 2, "investment": 1,
+  "scenarios": [
+    {"name":"乐观","net_parent":1.5,"exit_pe":18,"dilution":[0.1],"exit_discount":0.05,"years_to_cash":4},
+    {"name":"基准","net_parent":1.2,"exit_pe":15,"dilution":[0.1,0.1],"exit_discount":0.10,"years_to_cash":5},
+    {"name":"悲观","equity_value":5,"dilution":[0.2,0.2],"exit_discount":0.20,"years_to_cash":6}
+  ]
+}

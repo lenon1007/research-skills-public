@@ -1,0 +1,6 @@
+period,yoy_period,period_end,published_on,currency,unit,source_id,revenue,net_income_parent,operating_cash_flow,gross_profit,assets,liabilities,equity_total
+2024-FY,,2024-12-31,2025-03-20,CNY,亿元,S11,8,-0.2,0.5,2.4,12,5,7
+2025-Q1,,2025-03-31,2025-04-25,CNY,亿元,S12,1.8,0.12,-0.1,0.54,12.3,5.2,7.1
+2025-FY,2024-FY,2025-12-31,2026-03-26,CNY,亿元,S1,10,1,0.7,3.2,14,6,8
+2026-Q1,2025-Q1,2026-03-31,2026-04-27,CNY,亿元,S13,2.4,0.18,0.08,0.72,14.8,6.4,8.39
+2025-FY,2024-FY,2025-12-31,2026-08-20,CNY,亿元,S14,9.9,0.96,0.7,3.1,13.96,6,7.96

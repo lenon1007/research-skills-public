@@ -1,10 +1,23 @@
 # 投研 Skills · 从问题拆解到估值
 
-五个中文 Agent Skills，可单独使用，也可以沿着同一个案例做研究。每个目录都包含 `SKILL.md`、方法说明和虚构示例。练习不需要行情终端、付费账号或 API 密钥。
+九个中文 Agent Skills。四个用于完成研究任务，五个用于拆解问题、分析叙事和构建模型。每个目录都包含 `SKILL.md`、方法说明和虚构示例。练习不需要行情终端、付费账号或 API 密钥。
 
-[下载全部五个技能](https://github.com/lenon1007/research-skills-public/archive/refs/heads/main.zip) · [单项下载](https://github.com/lenon1007/research-skills-public/releases/latest) · [从示例开始](skills/first-principle/examples/walkthrough.md)
+[下载全部九个技能](https://github.com/lenon1007/research-skills-public/archive/refs/heads/main.zip) · [单项下载](https://github.com/lenon1007/research-skills-public/releases/latest) · [从示例开始](skills/first-principle/examples/walkthrough.md)
 
-## 先选一个问题
+## 做一份研究
+
+**[先看数据与资讯接入指南](SOURCES.md)** · 有自己的材料就能开始。推荐用 [Wind Alice Market](https://market.windalice.com/) 补充数据，也支持其他已授权工具和手工导出。四项均附带自有取数清单、证据目录、虚构案例和可单独运行的离线工具。
+
+| 任务 | 适用场景 | 试一个例子 |
+|---|---|---|
+| [行业研究](skills/industry-research/) | 全景覆盖、景气更新、框架重估、主题研究 | [需求上升为何没有带来更多交付？](skills/industry-research/examples/walkthrough.md) |
+| [个股快研](skills/stock-quick-research/) | 五节简报、预期对照、是否升级深研 | [收入增长但利润下降，先查什么？](skills/stock-quick-research/examples/walkthrough.md) |
+| [个股深研](skills/stock-research/) | 标准研究、深度覆盖、跟踪更新 | [市场价格要求多高的订单验收率？](skills/stock-research/examples/walkthrough.md) |
+| [一级项目研究](skills/pe-research/) | 项目尽调、融资条款、稀释及退出测算 | [项目盈利后，股东多久收回多少钱？](skills/pe-research/examples/walkthrough.md) |
+
+首次使用可以对助手说：“请读 stock-quick-research 的 SKILL.md，只用自带示例生成第一份快研。然后告诉我换成自己的公司还要提供哪些数据。先不要联网。”
+
+## 选用分析方法与模型
 
 | 你想解决什么问题 | 技能 | 可以看到的结果 |
 |---|---|---|
@@ -14,7 +27,7 @@
 | 验收延迟会少赚多少钱？ | [盈利预测](skills/earnings-model/) | [简化三表、每股收益和预期差](skills/earnings-model/examples/walkthrough.md) |
 | 估值变化有多少来自盈利，有多少来自倍数？ | [估值分析](skills/valuation-analysis/) | [目标年定价和固定倍数对照](skills/valuation-analysis/examples/walkthrough.md) |
 
-## 第一次使用
+## 安装与体验
 
 下载并解压，选择 `skills/` 下想用的完整目录。支持导入技能的客户端可按其说明导入单项压缩包或文件夹。也可以让能读本地文件的助手打开解压目录，直接发下面这段话。只试这个问题，无需安装 Python。
 
@@ -34,7 +47,7 @@
 
 ## 运行计算和绘图
 
-需要 Python 3.10 或更新版本。可在虚拟环境里运行，以下命令从仓库根目录开始。若本机使用 `python` 启动 Python 3，将命令中的 `python3` 换成 `python`。
+只读材料和跟随研究步骤无需 Python。运行脚本需 Python 3.10 或更新版本。第二批的四个研究工具只用标准库，可在仓库根目录运行 `python3 -B tests/check_research.py`。以下命令单独验证第一批的五个方法和模型技能。若本机使用 `python` 启动 Python 3，将命令中的 `python3` 换成 `python`。
 
 ```sh
 python3 -m pip install -r requirements.txt
@@ -45,6 +58,6 @@ python3 -B tests/check_examples.py
 
 ## 材料与适用范围
 
-所有示例公司、证据、数字和概率均为教学设定。实际研究请使用有权使用的资料，保留来源、日期、计量单位和关键假设。脚本按本地输入计算，不提供行情，也不会自动同步资料。使用在线助手前请确认材料可以在该环境处理，不要把项目材料或密钥提交到公共仓库。输出供研究讨论，使用前请自行复核。
+所有示例公司、证据、数字和概率均为教学设定。实际研究请使用有权使用的资料，保留来源、日期、计量单位和关键假设。内置脚本只在本地计算。接入外部工具后，助手会按获准范围调用相应来源。使用在线助手前请确认材料可以在该环境处理，不要把项目材料或密钥提交到公共仓库。输出供研究讨论，使用前请自行复核。
 
 产业链卡点改编自 [muxuuu/serenity-skill](https://github.com/muxuuu/serenity-skill)，保留[上游 MIT 许可证](skills/chain-bottleneck/LICENSE)。[第一性原理参考书目](skills/first-principle/references/sources.md)与[叙事分析方法来源](skills/story-analysis/SKILL.md)见各自目录。上游许可证适用于对应目录。

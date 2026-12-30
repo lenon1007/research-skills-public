@@ -1,0 +1,6 @@
+id,kind,source,published,period,locator,status
+S1,demand,模拟订单表,2030-06-06,2030-04至05,月汇总，有效需求，台,verified
+S2,supply,模拟客户验收台账,2030-06-05,2030-04至05,月限额与实际验收，台,verified
+S3,economics,模拟单位账,2030-06-08,2030-05,5月表，演示币,verified
+S4,views,模拟观点简报,2030-06-20,2030-07情景,需求与班次假设，仅一家,verified
+S5,comparables,-,-,观察日,公司财务和估值材料待补,unavailable

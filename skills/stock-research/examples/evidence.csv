@@ -1,0 +1,12 @@
+id,kind,source,published,period,locator,status
+S1,financials,模拟年报摘录,2026-03-26,2025,收入和归母，亿元，全文待补,partial
+S2,filings,模拟订单公告,2026-01-10,2026年初,在手订单，亿元,verified
+S3,meetings,模拟沟通记录,2026-06-19,2026-06,客户验收环节,verified
+S4,market,模拟行情股本表,2026-06-30,2026-06-30,普通股，元及亿股,verified
+S5,comparables,模拟同业简报,2026-06-30,2026E,只有中心值，样本明细缺失,partial
+S6,industry,模拟行业调查,2026-06-21,2026-06,两个受访样本，不能外推至目标公司,lead
+S7,consensus,-,-,2026E至2028E,缺快照，不宣称市场预期,unavailable
+S8,research,-,-,截至评估日,仅提供模拟片段,unavailable
+S11,financials,模拟财务附表,2025-03-20,2024-FY,基期年度录入行，亿元,partial
+S12,financials,模拟财务附表,2025-04-25,2025-Q1,单季录入行，亿元,partial
+S13,financials,模拟财务附表,2026-04-27,2026-Q1,资产平衡存在差额，待复核,partial

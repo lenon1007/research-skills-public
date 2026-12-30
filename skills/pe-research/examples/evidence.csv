@@ -1,0 +1,8 @@
+id,kind,source,published,period,locator,status
+S1,project,模拟项目概要,2026-06-20,评估日,产品段,verified
+S2,financials,模拟财务摘要,2026-06-20,2025,收入与资产负债摘要，原表和单据未提供,partial
+S3,terms,模拟条款草案,2026-06-21,本轮,融资段，最终协议未提供,partial
+S4,forecast,模拟团队预测,2026-06-24,退出年度,缺分客户依据,partial
+S5,comparables,模拟市场练习表,2026-06-30,预测年度,三类样本，缺交易依据,partial
+S6,exit,模拟研究者情景表,2026-06-30,退出时点,三情景仅作条件测算,lead
+S7,industry,-,-,截至评估日,缺行业总量和同口径交易,unavailable

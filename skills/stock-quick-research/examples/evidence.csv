@@ -1,0 +1,9 @@
+id,kind,source,published,period,locator,status
+S1,financials,模拟财务摘录,2026-04-28,2025及2026Q1,年度与一季度简表，缺早年原表,partial
+S2,filings,模拟披露表,2026-06-16,2026-06,验收安排与业绩说明会日期,verified
+S3,market,模拟收盘表,2026-06-30,2026-06,当月收盘与股本，元及亿股,verified
+S4,consensus,模拟预测快照,2026-06-30,2026E至2028E,财报后利润与收入均值、家数,verified
+S5,meetings,模拟业绩会记录,2026-05-12,2026-05,设备调试问题,verified
+S6,research,模拟机构甲摘要,2026-06-18,2026-06,观点片段，单一来源,partial
+S7,industry,模拟行业月报,2026-06-10,2026-05,客户排期一节,verified
+S8,news,-,-,滚动90天,未接通新闻库,unavailable

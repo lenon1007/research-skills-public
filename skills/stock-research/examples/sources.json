@@ -1,0 +1,26 @@
+{
+  "as_of": "2026-06-30",
+  "routes": {
+    "financials": [
+      "模拟年报摘录",
+      "模拟财务附表"
+    ],
+    "filings": [
+      "模拟订单公告"
+    ],
+    "meetings": [
+      "模拟沟通记录"
+    ],
+    "market": [
+      "模拟行情股本表"
+    ],
+    "comparables": [
+      "模拟同业简报"
+    ],
+    "industry": [
+      "模拟行业调查"
+    ],
+    "consensus": [],
+    "research": []
+  }
+}
