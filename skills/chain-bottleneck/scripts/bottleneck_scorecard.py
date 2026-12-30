@@ -169,7 +169,6 @@ def to_markdown(result: Dict[str, Any]) -> str:
         lines.extend(["", "## Evidence notes"])
         lines.extend(evidence_lines)
 
-    lines.append("")
     return "\n".join(lines)
 
 
