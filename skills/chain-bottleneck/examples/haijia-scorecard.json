@@ -1,0 +1,42 @@
+{
+  "ticker": "DEMO",
+  "company": "海岬设备（虚构）",
+  "market": "虚构市场",
+  "notes": "教学假设，全部分值为主观示意。",
+  "factors": {
+    "demand_inflection": 4,
+    "architecture_coupling": 4,
+    "chokepoint_severity": 4,
+    "supplier_concentration": 3,
+    "expansion_difficulty": 4,
+    "evidence_quality": 4,
+    "valuation_disconnect": 1,
+    "catalyst_timing": 3
+  },
+  "penalties": {
+    "dilution_financing": 0,
+    "governance": 0,
+    "geopolitics": 0,
+    "liquidity": 0,
+    "hype_risk": 0,
+    "accounting_quality": 1,
+    "cyclicality": 1,
+    "alternative_design_risk": 2
+  },
+  "evidence": [
+    {
+      "claim": "12 台完工设备中仅 7 台完成客户验收。",
+      "source": "虚构材料甲，表 1",
+      "strength": "强"
+    },
+    {
+      "claim": "验收岗位每季度最多接收 8 台，第二供应商仍在验证。",
+      "source": "虚构材料乙，第 2 节",
+      "strength": "强"
+    }
+  ],
+  "what_could_weaken_view": [
+    "客户验收能力连续两个季度达到每季 14 台，重新检查瓶颈位置。",
+    "第二供应商获批量认证并拿到至少三成新增订单，下调供应商稀缺性。"
+  ]
+}

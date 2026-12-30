@@ -1,0 +1,35 @@
+# 单独使用估值技能的简例。全部数据虚构，基期为 2025 年末，股本单位亿股，报表金额亿元。
+# 仅示范如何从明确的利润率假设过渡到定价，不与逐订单测算混用。
+meta:
+  company: DEMO-LITE
+  ticker: 远帆样本（虚构）
+  currency: CNY
+  shares_out: 2
+  current_price: 10
+  net_debt: 0
+  base_year: {year: 2025, revenue: 10, net_parent: 1, gross_margin: 0.38, effective_tax: 0.20}
+narratives:
+  - key: mainstream
+    label: 主流
+    probability: 0.50
+    method: [pe]
+    horizon: {pe: 3}
+    drivers: {revenue_growth: [0.10, 0.10, 0.08], operating_margin: [0.13, 0.14, 0.15]}
+    targets: {pe_exit: 16}
+    targets_rationale: 模拟同业 14、16、18 倍的中位数
+  - key: bull_plausible
+    label: 乐观
+    probability: 0.25
+    method: [pe]
+    horizon: {pe: 3}
+    drivers: {revenue_growth: [0.18, 0.15, 0.12], operating_margin: [0.15, 0.17, 0.18]}
+    targets: {pe_exit: 18}
+    targets_rationale: 规模效应兑现，取模拟同业上沿
+  - key: bear_plausible
+    label: 悲观
+    probability: 0.25
+    method: [pe]
+    horizon: {pe: 3}
+    drivers: {revenue_growth: [-0.02, 0.03, 0.04], operating_margin: [0.09, 0.10, 0.11]}
+    targets: {pe_exit: 14}
+    targets_rationale: 降价挤压利润，取模拟同业下沿

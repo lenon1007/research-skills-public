@@ -1,0 +1,18 @@
+# 教学模拟。倍数仅示范三种情景下的定价运算，无实际市场报价。
+meta: {current_price: 10.0, net_debt: -2, minority_interest: 0}
+narratives:
+  - key: mainstream
+    method: [pe]
+    target_year: 2028
+    targets: {pe_exit: 16}
+    targets_rationale: "虚构同业远期倍数 14、16、18 的中位数"
+  - key: bull_plausible
+    method: [pe]
+    target_year: 2028
+    targets: {pe_exit: 18}
+    targets_rationale: "假设验收提速且回款改善，取同组上沿"
+  - key: bear_plausible
+    method: [pe]
+    target_year: 2028
+    targets: {pe_exit: 13}
+    targets_rationale: "假设持续延迟及毛利承压，在同组低端再折让一倍"
