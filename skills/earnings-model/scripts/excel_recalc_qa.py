@@ -13,6 +13,7 @@
 from __future__ import annotations
 
 import argparse
+import ctypes
 import logging
 import shutil
 import subprocess
@@ -24,11 +25,48 @@ from openpyxl import load_workbook
 
 logger = logging.getLogger("excel_qa")
 SOFFICE = "/Applications/LibreOffice.app/Contents/MacOS/soffice"
+MACOS_SOFFICE_MACH_SERVICES = (
+    "com.apple.coreservices.launchservicesd",
+    "com.apple.windowserver.active",
+)
+
+
+def _ensure_macos_soffice_allowed() -> None:
+    """macOS Seatbelt 沙箱预检：拦截会导致 LibreOffice HIServices SIGABRT 崩溃弹窗的受限环境。"""
+    if sys.platform != "darwin":
+        return
+    libc = ctypes.CDLL("/usr/lib/libSystem.B.dylib")
+    bootstrap_port = ctypes.c_uint.in_dll(libc, "bootstrap_port").value
+    mach_task_self = ctypes.c_uint.in_dll(libc, "mach_task_self_").value
+    bootstrap_look_up = libc.bootstrap_look_up
+    bootstrap_look_up.argtypes = [ctypes.c_uint, ctypes.c_char_p, ctypes.POINTER(ctypes.c_uint)]
+    bootstrap_look_up.restype = ctypes.c_int
+    mach_port_deallocate = libc.mach_port_deallocate
+    mach_port_deallocate.argtypes = [ctypes.c_uint, ctypes.c_uint]
+    mach_port_deallocate.restype = ctypes.c_int
+
+    blocked: list[str] = []
+    for svc in MACOS_SOFFICE_MACH_SERVICES:
+        port = ctypes.c_uint(0)
+        kr = bootstrap_look_up(bootstrap_port, svc.encode("utf-8"), ctypes.byref(port))
+        if kr == 0:
+            if port.value:
+                mach_port_deallocate(mach_task_self, port.value)
+        else:
+            blocked.append(f"{svc} (kr={kr})")
+    if blocked:
+        detail = ", ".join(blocked)
+        raise RuntimeError(
+            f"检测到受限 macOS 沙箱（Mach 服务不可达：{detail}）。"
+            "在此环境下拉起 LibreOffice soffice 会触发 HIServices::_RegisterApplication SIGABRT 崩溃弹窗，已拦截执行。"
+            '请在沙箱外执行（例如 Codex 传 sandbox_permissions="require_escalated"）。'
+        )
 
 
 def recalc_libreoffice(src: Path) -> Path:
     if not Path(SOFFICE).exists() and not shutil.which("soffice"):
         raise RuntimeError("未找到 LibreOffice（soffice）")
+    _ensure_macos_soffice_allowed()
     exe = SOFFICE if Path(SOFFICE).exists() else "soffice"
     outdir = Path(tempfile.mkdtemp(prefix="em_qa_"))
     cmd = [exe, f"-env:UserInstallation={(outdir / 'profile').as_uri()}", "--headless", "--norestore", "--calc", "--convert-to", "xlsx:Calc MS Excel 2007 XML", "--outdir", str(outdir), str(src)]
